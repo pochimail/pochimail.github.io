@@ -35,8 +35,8 @@ jobs:
         env:
           FORCE: ${{ github.event_name == 'workflow_dispatch' }}
         run: |
-          if ! grep -qx 'export const BASE_PATH = "/";' apps/website/src/site.ts; then
-            echo "::notice::The website on main is not built for the root yet."
+          if grep -qx 'export const BASE_PATH = "/pochimail/";' apps/website/src/site.ts; then
+            echo "::notice::The website on main is still built for /pochimail/."
             exit 0
           fi
           inputs=$(git rev-parse HEAD:apps/website HEAD:packages/ui HEAD:pnpm-lock.yaml HEAD:pnpm-workspace.yaml \
