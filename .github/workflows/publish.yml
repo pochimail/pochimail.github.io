@@ -1,6 +1,6 @@
 name: Publish
 
-# Builds apps/website from the public pochimail/pochimail repository and serves it at https://pochimail.github.io/.
+# Builds apps/website from the public pochimail/pochimail repository and serves it at https://getpochimail.com/.
 # No key and no token beyond this repository's own. GitHub turns a schedule off after 60 days without activity here:
 # enable the workflow again under Actions if that happens.
 on:
@@ -42,7 +42,7 @@ jobs:
           inputs=$(git rev-parse HEAD:apps/website HEAD:packages/ui HEAD:pnpm-lock.yaml HEAD:pnpm-workspace.yaml \
             HEAD:package.json HEAD:.nvmrc HEAD:apps/desktop/packaging/release-assets.ts)
           key=$(printf '%s\n' "$inputs" "$GITHUB_SHA" | sha256sum | cut -d ' ' -f 1)
-          live=$(curl -fsS https://pochimail.github.io/source.txt || true)
+          live=$(curl -fsS https://getpochimail.com/source.txt || true)
           if [ "$FORCE" != true ] && [ "${live%% *}" = "$key" ]; then
             echo "::notice::Nothing changed."
             exit 0
